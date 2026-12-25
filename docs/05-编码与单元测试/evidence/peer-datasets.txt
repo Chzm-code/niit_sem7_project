@@ -1,0 +1,9 @@
+test_cleaning_rounds (__main__.PeerDatasetTest.test_cleaning_rounds) ... ok
+test_device_slots_and_meters (__main__.PeerDatasetTest.test_device_slots_and_meters) ... ok
+test_inventory_ledger (__main__.PeerDatasetTest.test_inventory_ledger) ... ok
+test_reproduce_all_three_files (__main__.PeerDatasetTest.test_reproduce_all_three_files) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.666s
+
+OK
