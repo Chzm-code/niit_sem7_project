@@ -75,7 +75,7 @@
 | --- | --- | --- |
 | “完成邱逸飞的工作，把上传仓库之前的活都干完” | 按 D03 收窄到设备域：两项实时、八项离线、生产者、单测与文档 | `src/main/java/com/niit/dev`、`database/dev`、`README-dev.md` |
 | “用我给你的数据集，按照仓库里的设计文档” | 核对交接包与仓库 CSV 逐字节一致；按 D04/D06/D07 口径用 80,630 行实测 | `data/dev/dev_sample.csv`、`evidence/dev-offline-checks.txt` |
-| “没有写说明文档？” | 补充设备域 `README-dev.md`、D09 第 4 章及三份证据文件 | `Flink_Data_Analysis/README-dev.md`、D09、`evidence/` |
+| “发现是不是没有写说明文档” | 补充设备域 `README-dev.md`、D09 第 4 章及三份证据文件 | `Flink_Data_Analysis/README-dev.md`、D09、`evidence/` |
 | “提交到远程仓库前先让我确定” | 只在本地 `qyf` 分支提交，push 前等待确认 | 本地提交 `e840a36` |
 
 设备核心类行覆盖 189/199 行（94.97%）：Sample 15/16、SampleDecoder 68/71、SampleGuard 14/14、OrderedSamples 19/22、IdleWindow 42/42、FaultWindow 31/34。全套 11 项 JUnit 测试通过（设备 6 项、订单 5 项）；默认 Maven 构建生成订单 JAR，`-Pdev` 生成 `laundry-dev-1.0.0.jar`。DEV-03～DEV-10 在全区间 2026-11-16 至 2026-11-23 的实测结果已写入证据文件，DEV-01/02 使用单元测试和 Python 独立复算核对。
