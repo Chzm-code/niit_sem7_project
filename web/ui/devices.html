@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fb"><title>设备监测 · LuckyCode 洗衣运营台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/echarts.min.js"></script><script type="module" src="devices.js"></script>
+</head>
+<body class="device-dashboard">
+<aside class="rail">
+  <a class="brand" href="./"><i class="washer" aria-hidden="true"></i><span>LuckyCode<small>洗衣运营台</small></span></a>
+  <div class="rail-label">工作空间</div>
+  <nav aria-label="主导航">
+    <a href="./"><i data-icon="grid"></i>订单总览</a>
+    <a data-page="overview" href="#overview"><i data-icon="device"></i>设备监测</a>
+    <a data-page="metrics" href="#metrics"><i data-icon="chart"></i>设备指标</a>
+    <a data-page="events" href="#events"><i data-icon="list"></i>采样明细</a>
+  </nav>
+  <div class="rail-foot"><span class="campus"><i data-icon="building"></i></span><span>校园自助洗衣房<small>运营管理工作区</small></span></div>
+</aside>
+<main>
+<header><div class="crumb"><i data-icon="panel"></i><span>运营工作台</span><b>/</b><strong id="crumb">设备监测</strong></div><div class="connection" id="connection" role="status"><i></i><span>连接中</span></div></header>
+<div class="content">
+  <div class="heading"><div><h1 id="title">设备监测</h1><p id="subtitle">查看空闲机器、采样缺口与故障告警。</p></div><button id="refresh" class="refresh"><i data-icon="refresh"></i>刷新数据</button></div>
+  <section class="filters" aria-label="查询范围">
+    <label><i data-icon="pin"></i><span>站点</span><select id="site" aria-label="选择站点" disabled><option>载入中</option></select></label>
+    <span class="divider"></span>
+    <label><i data-icon="calendar"></i><span>统计日期</span><input aria-label="开始日期" id="from" type="date"></label><span class="to">至</span><input aria-label="结束日期" id="to" type="date">
+    <button id="apply">应用筛选</button>
+  </section>
+  <p id="notice" class="notice" hidden role="status"></p>
+  <section id="overview">
+    <div class="kpis">
+      <article class="kpi primary"><div><i data-icon="device"></i><span>空闲可用</span></div><p><strong id="idleCount">—</strong> 台</p><small id="idleTime">等待最近一分钟窗口</small></article>
+      <article class="kpi"><div><i class="lavender" data-icon="clock"></i><span>未知状态</span></div><p><strong id="unknownCount">—</strong> 台</p><small>最近一分钟内缺采的机器</small></article>
+      <article class="kpi"><div><i class="peach" data-icon="list"></i><span>故障告警</span></div><p><strong id="alertCount">—</strong> 条</p><small>所选时段 · 同机同码按窗归并</small></article>
+      <article class="kpi"><div><i class="mint" data-icon="chart"></i><span>采样完整率</span></div><p><strong id="coverage">—</strong> %</p><small id="coverageDetail">所选时段 · 实采 / 应采</small></article>
+    </div>
+    <div class="charts">
+      <article class="card"><div class="card-title"><div><h2>空闲与缺采趋势</h2><p>按一分钟窗口统计</p></div></div><div class="plot" id="idleTrend" role="img" aria-label="空闲台数与未知台数趋势"></div></article>
+      <article class="card"><div class="card-title"><div><h2>故障原因</h2><p>按故障码统计发生次数</p></div></div><div class="plot" id="faultKinds" role="img" aria-label="各故障原因次数"></div></article>
+    </div>
+    <article class="card">
+      <div class="card-title"><div><h2>故障告警窗口</h2><p>所选时段最近 5 条，可按机器下钻</p></div><button class="text-btn" id="allAlerts">查看全部 →</button></div>
+      <div id="alerts"></div>
+    </article>
+  </section>
+  <section id="metrics" hidden>
+    <article class="card">
+      <div class="card-title"><h2>设备指标</h2><select id="metric" aria-label="选择设备指标"></select></div>
+      <p id="metricNote" class="metric-note"></p><div id="metricRows"></div>
+    </article>
+  </section>
+  <section id="events" hidden>
+    <article class="card">
+      <div class="card-title"><div><h2>设备采样</h2><p id="eventScope">按采样时间、采样编号升序排列</p></div></div>
+      <form class="search" id="eventForm">
+        <input id="machineSearch" placeholder="输入完整机器编号" aria-label="机器编号">
+        <select id="stateSearch" aria-label="设备状态"><option value="">全部状态</option></select>
+        <select id="faultSearch" aria-label="故障码"><option value="">全部故障码</option></select>
+        <button>查询明细</button><button type="button" id="resetEvents" class="text-btn">清除条件</button>
+      </form>
+      <div id="eventRows"></div>
+      <div class="pager"><button id="prev" disabled>上一页</button><span id="pageNo"></span><button id="next" disabled>下一页</button></div>
+    </article>
+  </section>
+  <footer><span>LuckyCode · 设备监测分析</span><span>业务时区 UTC+8</span></footer>
+</div>
+</main>
+</body>
+</html>
