@@ -9,6 +9,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>11</maven.compiler.release>
     <flink.version>1.17.2</flink.version>
+    <job.finalName>laundry-ord-${project.version}</job.finalName>
+    <job.mainClass>com.niit.ord.OrderJob</job.mainClass>
   </properties>
   <dependencies>
     <dependency>
@@ -49,12 +51,14 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>laundry-ord-${project.version}</finalName>
+    <finalName>${job.finalName}</finalName>
     <plugins>
       <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
-      <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
+      <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version>
+        <configuration><argLine>@{argLine} --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED</argLine></configuration>
+      </plugin>
       <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
-        <configuration><archive><manifest><mainClass>com.niit.ord.OrderJob</mainClass></manifest></archive></configuration>
+        <configuration><archive><manifest><mainClass>${job.mainClass}</mainClass></manifest></archive></configuration>
       </plugin>
       <plugin><artifactId>maven-dependency-plugin</artifactId><version>3.7.1</version>
         <executions><execution><id>cluster-connectors</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals>
@@ -71,4 +75,13 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>cln</id>
+      <properties>
+        <job.finalName>laundry-cln-${project.version}</job.finalName>
+        <job.mainClass>com.niit.cln.CleaningJob</job.mainClass>
+      </properties>
+    </profile>
+  </profiles>
 </project>
