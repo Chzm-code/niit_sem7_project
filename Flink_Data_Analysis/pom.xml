@@ -2,9 +2,16 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.niit</groupId>
-  <artifactId>Flink_Data_Analysis</artifactId>
+  <artifactId>laundry-flink-parent</artifactId>
   <version>1.0.0</version>
-  <name>LuckyCode 洗衣订单分析</name>
+  <packaging>pom</packaging>
+  <name>LuckyCode Flink 分析</name>
+  <modules>
+    <module>laundry-ord</module>
+    <module>laundry-dev</module>
+    <module>laundry-cln</module>
+    <module>laundry-inv</module>
+  </modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>11</maven.compiler.release>
@@ -49,26 +56,38 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>laundry-ord-${project.version}</finalName>
-    <plugins>
-      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
-      <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
-      <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
-        <configuration><archive><manifest><mainClass>com.niit.ord.OrderJob</mainClass></manifest></archive></configuration>
-      </plugin>
-      <plugin><artifactId>maven-dependency-plugin</artifactId><version>3.7.1</version>
-        <executions><execution><id>cluster-connectors</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals>
-          <configuration>
-            <includeArtifactIds>flink-connector-base,flink-connector-kafka,flink-connector-jdbc,kafka-clients,lz4-java,snappy-java,zstd-jni,mysql-connector-j,protobuf-java</includeArtifactIds>
-            <outputDirectory>${project.build.directory}/cluster-lib</outputDirectory>
-          </configuration>
-        </execution></executions>
-      </plugin>
-      <plugin><groupId>org.jacoco</groupId><artifactId>jacoco-maven-plugin</artifactId><version>0.8.12</version>
-        <configuration><includes><include>com.niit.*</include><include>com/niit/**</include></includes></configuration>
-        <executions><execution><goals><goal>prepare-agent</goal></goals></execution>
-          <execution><id>coverage</id><phase>verify</phase><goals><goal>report</goal></goals></execution></executions>
-      </plugin>
-    </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>../src/main/resources</directory>
+        <includes><include>log4j2.properties</include></includes>
+      </resource>
+    </resources>
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version>
+          <configuration><argLine>@{argLine} --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED</argLine></configuration>
+        </plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
+          <configuration><archive><manifest><mainClass>${job.mainClass}</mainClass></manifest></archive></configuration>
+        </plugin>
+        <plugin><artifactId>maven-dependency-plugin</artifactId><version>3.7.1</version>
+          <executions><execution><id>cluster-connectors</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals>
+            <configuration>
+              <includeArtifactIds>flink-connector-base,flink-connector-kafka,flink-connector-jdbc,kafka-clients,lz4-java,snappy-java,zstd-jni,mysql-connector-j,protobuf-java</includeArtifactIds>
+              <outputDirectory>${project.build.directory}/cluster-lib</outputDirectory>
+            </configuration>
+          </execution></executions>
+        </plugin>
+        <plugin><groupId>org.jacoco</groupId><artifactId>jacoco-maven-plugin</artifactId><version>0.8.12</version>
+          <configuration><includes><include>com.niit.*</include><include>com/niit/**</include></includes></configuration>
+          <executions><execution><goals><goal>prepare-agent</goal></goals></execution>
+            <execution><id>coverage</id><phase>verify</phase><goals><goal>report</goal></goals></execution></executions>
+        </plugin>
+      </plugins>
+    </pluginManagement>
   </build>
 </project>
