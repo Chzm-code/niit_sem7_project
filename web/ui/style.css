@@ -14,6 +14,12 @@ main{margin-left:212px}header{background:#fff;border-bottom:1px solid var(--line
   color:#145e55;background:#e4f3ef
 }
 .device-dashboard #eventScope{overflow-wrap:anywhere}
+.cleaning-dashboard .primary{background:linear-gradient(115deg,#2554b0,#3b72d9)}
+.cleaning-dashboard .primary p,.cleaning-dashboard .primary small{color:#e6f0ff}
+.cleaning-dashboard .rail nav a[aria-current],.cleaning-dashboard .filters button,.cleaning-dashboard .text-btn{
+  color:#234ea3;background:#e8f0ff
+}
+.cleaning-dashboard #eventScope{overflow-wrap:anywhere}
 @media(max-width:440px){
   .rail{flex-wrap:wrap;gap:5px}
   .rail nav{width:100%;justify-content:space-between}

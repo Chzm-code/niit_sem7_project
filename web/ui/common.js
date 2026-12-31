@@ -11,6 +11,7 @@ const paths = {
   receipt:"M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6",
   wallet:"M3 6l14-3 2 4 M3 7h18v13H3z M21 11h-6v5h6 M17 13.5h1",
   device:"M4 3h16v18H4z M4 8h16 M8 5.5h1 M12 14a3 3 0 100 6 3 3 0 000-6z",
+  clean:"M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z",
   refresh:"M20 10a8 8 0 00-14-4L3 9 M3 4v5h5 M4 14a8 8 0 0014 4l3-3 M21 20v-5h-5"
 };
 for (const icon of document.querySelectorAll("[data-icon]")) {

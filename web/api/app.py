@@ -2,6 +2,7 @@
 import pymysql
 from flask import Flask, jsonify, request
 
+import cleaning
 import devices
 import orders
 from common import Invalid, database
@@ -10,7 +11,8 @@ app = Flask(__name__)
 app.json.ensure_ascii = False
 app.register_blueprint(orders.routes)
 app.register_blueprint(devices.routes)
-DOMAINS = {"ord": orders, "dev": devices}
+app.register_blueprint(cleaning.routes)
+DOMAINS = {"ord": orders, "dev": devices, "cln": cleaning}
 
 
 @app.errorhandler(Invalid)
