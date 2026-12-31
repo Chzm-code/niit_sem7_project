@@ -1,0 +1,20 @@
+[Unit]
+Description=LuckyCode Laundry Reporting API
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/lucky-orders-web/web/api
+EnvironmentFile=/etc/lucky-orders-web.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/lucky-orders-web/.venv/bin/gunicorn --bind 127.0.0.1:8765 --workers 2 --threads 4 --timeout 30 --access-logfile - app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
