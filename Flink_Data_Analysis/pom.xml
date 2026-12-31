@@ -83,5 +83,12 @@
         <job.mainClass>com.niit.cln.CleaningJob</job.mainClass>
       </properties>
     </profile>
+    <profile>
+      <id>inv</id>
+      <properties>
+        <job.finalName>laundry-inv-${project.version}</job.finalName>
+        <job.mainClass>com.niit.inv.InventoryJob</job.mainClass>
+      </properties>
+    </profile>
   </profiles>
 </project>

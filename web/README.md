@@ -7,6 +7,7 @@
 | 陈政铭 · 订单 | `web/ui/index.html`、`web/ui/orders.js` | `web/api/orders.py` |
 | 邱逸飞 · 设备 | `web/ui/devices.html`、`web/ui/devices.js` | `web/api/devices.py` |
 | 李宇希 · 保洁 | `web/ui/cleaning.html`、`web/ui/cleaning.js` | `web/api/cleaning.py` |
+| 陈家政 · 耗材 | `web/ui/inventory.html`、`web/ui/inventory.js` | `web/api/inventory.py` |
 
 `web/ui/common.js` 和 `style.css` 提供共用界面组件。`web/api/app.py` 注册路由，`common.py` 处理只读连接、筛选、时间和分页。订单 SQL 沿用 `Flink_Data_Analysis/database/ord/`。设备 SQL 位于 `web/api/sql/dev/`，与 `qyf` 提交 `1dd94c8` 的 DEV-01～10 一致，供订单分支上的 Web 独立安装。设备查询口径变更时同步更新这份副本。
 
@@ -84,6 +85,8 @@ ss -ltn | grep -E ':(8088|8765) '
 | GET /api/v1/events/dev | 必填 site_id、from、to。可选 machine_id、model、state、fault_code，沿用同一 limit 和 next_cursor 约定，按 sample_time、sample_id 升序 |
 | GET /api/v1/metrics/CLN-01～CLN-10 | 必填 site_id；除 CLN-01 当前未接单外，传 from、to，左闭右开，最多 366 天。CLN-02 可传 latest=1 读取最新超时窗。返回 id、unit、rows、as_of |
 | GET /api/v1/events/cln | 必填 site_id、from、to。可选 ticket_id、zone、task_type、source、priority、action、inspection，按 event_time、event_id 升序分页 |
+| GET /api/v1/metrics/INV-01～INV-10 | 必填 site_id；除 INV-01 当前余额外，传 from、to，左闭右开，最多 366 天。INV-02 可传 latest=1 读取最新集中领用告警。返回 id、unit、rows、as_of |
+| GET /api/v1/events/inv | 必填 site_id、from、to。可选 txn_id、sku、kind，按 event_time、txn_id 升序分页 |
 
 as_of 为东八区业务时间。快照取最近一次应用的业务时刻，窗口取返回窗口的最新结束时刻；历史查询在有结果时附该站最近明细时间，以反映数据来源的新鲜度。前端生成带时区的参数；手工用 URL 拼接时将加号编码为 %2B，或使用 curl 的 --data-urlencode。
 

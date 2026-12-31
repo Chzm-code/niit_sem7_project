@@ -20,6 +20,12 @@ main{margin-left:212px}header{background:#fff;border-bottom:1px solid var(--line
   color:#234ea3;background:#e8f0ff
 }
 .cleaning-dashboard #eventScope{overflow-wrap:anywhere}
+.inventory-dashboard .primary{background:linear-gradient(115deg,#b45309,#d97706)}
+.inventory-dashboard .primary p,.inventory-dashboard .primary small{color:#fff7e6}
+.inventory-dashboard .rail nav a[aria-current],.inventory-dashboard .filters button,.inventory-dashboard .text-btn{
+  color:#9a4408;background:#fff3dd
+}
+.inventory-dashboard #eventScope{overflow-wrap:anywhere}
 @media(max-width:440px){
   .rail{flex-wrap:wrap;gap:5px}
   .rail nav{width:100%;justify-content:space-between}

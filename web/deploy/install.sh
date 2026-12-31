@@ -37,14 +37,15 @@ if [[ ! -e "$vhost" && ( -n "$(ss -Hltn 'sport = :8088')" || "$nginx_dump" =~ li
     fail "8088 已在使用，请核对现有站点。"
 fi
 if [[ -n "$(ss -Hltn 'sport = :8765')" ]] && ! systemctl is-active --quiet "$unit"; then fail "8765 已被其他服务占用。"; fi
-[[ -s "$src/web/ui/vendor/echarts.min.js" && -f "$src/web/ui/devices.html" && -f "$src/web/ui/cleaning.html" && -f "$src/web/api/sql/dev/DEV-10.sql" && -f "$src/web/api/sql/cln/CLN-10.sql" && -f "$src/Flink_Data_Analysis/database/ord/ORD-10.sql" ]] || fail "请完整解压部署源码。"
+[[ -s "$src/web/ui/vendor/echarts.min.js" && -f "$src/web/ui/devices.html" && -f "$src/web/ui/cleaning.html" && -f "$src/web/ui/inventory.html" && -f "$src/web/api/sql/dev/DEV-10.sql" && -f "$src/web/api/sql/cln/CLN-10.sql" && -f "$src/web/api/sql/inv/INV-10.sql" && -f "$src/Flink_Data_Analysis/database/ord/ORD-10.sql" ]] || fail "请完整解压部署源码。"
 
-install -d -m 755 "$dest/web/ui/vendor" "$dest/web/api/sql/dev" "$dest/web/api/sql/cln" "$dest/Flink_Data_Analysis/database/ord"
+install -d -m 755 "$dest/web/ui/vendor" "$dest/web/api/sql/dev" "$dest/web/api/sql/cln" "$dest/web/api/sql/inv" "$dest/Flink_Data_Analysis/database/ord"
 install -m 644 "$src/web/ui/"*.html "$src/web/ui/"*.css "$src/web/ui/"*.js "$dest/web/ui/"
 install -m 644 "$src/web/ui/vendor/"* "$dest/web/ui/vendor/"
 install -m 644 "$src/web/api/"*.py "$src/web/api/requirements.txt" "$dest/web/api/"
 install -m 644 "$src/web/api/sql/dev/"DEV-*.sql "$dest/web/api/sql/dev/"
 install -m 644 "$src/web/api/sql/cln/"CLN-*.sql "$dest/web/api/sql/cln/"
+install -m 644 "$src/web/api/sql/inv/"INV-*.sql "$dest/web/api/sql/inv/"
 install -m 644 "$src/Flink_Data_Analysis/database/ord/"ORD-*.sql "$dest/Flink_Data_Analysis/database/ord/"
 "$python_bin" -m venv "$dest/.venv"
 pip_args=()
@@ -66,7 +67,7 @@ set +a
 [[ "$DB_NAME" =~ ^[a-zA-Z0-9_]+$ && "$DB_USER" == lucky_web_orders && "$DB_PASSWORD" =~ ^[a-f0-9]{56}$ ]] || fail "请检查 $envfile 的库名及安装器生成的账号配置。"
 printf '请输入虚拟机 MySQL 管理账户 %s 的密码（仅交互使用）。\n' "$admin"
 # Grant read access only to the shared dimensions and the reporting tables.
-report_tables=(cfg_site cfg_machine ord_event ord_queue ord_wait dev_sample dev_idle dev_fault cln_event cln_pending cln_late)
+report_tables=(cfg_site cfg_machine cfg_sku ord_event ord_queue ord_wait dev_sample dev_idle dev_fault cln_event cln_pending cln_late inv_txn inv_balance inv_burst)
 {
     for name in "${report_tables[@]}"; do
         printf 'SELECT 1 FROM `%s`.`%s` LIMIT 0;\n' "$DB_NAME" "$name"
@@ -100,4 +101,5 @@ fi
 curl -fsS --retry 4 --retry-connrefused http://127.0.0.1:8088/api/v1/sites
 curl -fsS --retry 4 --retry-connrefused 'http://127.0.0.1:8088/api/v1/sites?domain=dev'
 curl -fsS --retry 4 --retry-connrefused 'http://127.0.0.1:8088/api/v1/sites?domain=cln'
+curl -fsS --retry 4 --retry-connrefused 'http://127.0.0.1:8088/api/v1/sites?domain=inv'
 printf '\n前端和 API 已通过 Nginx。请从 Windows 访问 http://192.168.211.128:8088/ （以虚拟机实际 IP 为准）。\n'

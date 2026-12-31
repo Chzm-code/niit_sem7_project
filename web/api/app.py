@@ -4,6 +4,7 @@ from flask import Flask, jsonify, request
 
 import cleaning
 import devices
+import inventory
 import orders
 from common import Invalid, database
 
@@ -12,7 +13,8 @@ app.json.ensure_ascii = False
 app.register_blueprint(orders.routes)
 app.register_blueprint(devices.routes)
 app.register_blueprint(cleaning.routes)
-DOMAINS = {"ord": orders, "dev": devices, "cln": cleaning}
+app.register_blueprint(inventory.routes)
+DOMAINS = {"ord": orders, "dev": devices, "cln": cleaning, "inv": inventory}
 
 
 @app.errorhandler(Invalid)

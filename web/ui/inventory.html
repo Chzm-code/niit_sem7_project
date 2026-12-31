@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fb"><title>耗材库存 · LuckyCode 洗衣运营台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/echarts.min.js"></script><script type="module" src="inventory.js"></script>
+</head>
+<body class="inventory-dashboard">
+<aside class="rail">
+  <a class="brand" href="./"><i class="washer" aria-hidden="true"></i><span>LuckyCode<small>洗衣运营台</small></span></a>
+  <div class="rail-label">工作空间</div>
+  <nav aria-label="主导航">
+    <a href="./"><i data-icon="grid"></i>订单总览</a>
+    <a href="devices.html"><i data-icon="device"></i>设备监测</a>
+    <a href="cleaning.html"><i data-icon="clean"></i>保洁工单</a>
+    <a data-page="overview" href="#overview"><i data-icon="stock"></i>耗材库存</a>
+    <a data-page="metrics" href="#metrics"><i data-icon="chart"></i>库存指标</a>
+    <a data-page="events" href="#events"><i data-icon="list"></i>库存流水</a>
+  </nav>
+  <div class="rail-foot"><span class="campus"><i data-icon="building"></i></span><span>校园自助洗衣房<small>运营管理工作区</small></span></div>
+</aside>
+<main>
+<header><div class="crumb"><i data-icon="panel"></i><span>运营工作台</span><b>/</b><strong id="crumb">耗材库存</strong></div><div class="connection" id="connection" role="status"><i></i><span>连接中</span></div></header>
+<div class="content">
+  <div class="heading"><div><h1 id="title">耗材库存</h1><p id="subtitle">查看各物料实时余额、集中领用提醒与消耗成本分析。</p></div><button id="refresh" class="refresh"><i data-icon="refresh"></i>刷新数据</button></div>
+  <section class="filters" aria-label="查询范围">
+    <label><i data-icon="pin"></i><span>站点</span><select id="site" aria-label="选择站点" disabled><option>载入中</option></select></label>
+    <span class="divider"></span>
+    <label><i data-icon="calendar"></i><span>统计日期</span><input aria-label="开始日期" id="from" type="date"></label><span class="to">至</span><input aria-label="结束日期" id="to" type="date">
+    <button id="apply">应用筛选</button>
+  </section>
+  <p id="notice" class="notice" hidden role="status"></p>
+  <section id="overview">
+    <div class="kpis">
+      <article class="kpi primary"><div><i data-icon="stock"></i><span>当前库存总件数</span></div><p><strong id="totalQty">—</strong> 件</p><small id="balanceDetail">等待站点各物料余额快照</small></article>
+      <article class="kpi"><div><i class="peach" data-icon="clock"></i><span>集中领用提醒</span></div><p><strong id="burstCount">—</strong> 次</p><small id="burstTime">所选时段 · 5 分钟超阈值窗口</small></article>
+      <article class="kpi"><div><i class="mint" data-icon="wallet"></i><span>领用标准成本</span></div><p><strong id="totalCost">—</strong> 元</p><small id="costDetail">所选时段 · 正常领用合计</small></article>
+      <article class="kpi"><div><i class="lavender" data-icon="receipt"></i><span>小批补货次数</span></div><p><strong id="smallCount">—</strong> 次</p><small id="smallDetail">所选时段 · 低于标准批量到货</small></article>
+    </div>
+    <div class="charts">
+      <article class="card"><div class="card-title"><div><h2>各物料日消耗趋势</h2><p>仅汇总正常领用（USE）数量</p></div></div><div class="plot" id="useTrend" role="img" aria-label="各物料每日领用量折线图"></div></article>
+      <article class="card"><div class="card-title"><div><h2>实时库存余额与阈值</h2><p>各物料当前账面余额对比 5 分钟提醒阈值</p></div></div><div class="plot" id="balanceChart" role="img" aria-label="各物料当前库存余额柱状图"></div></article>
+    </div>
+    <article class="card">
+      <div class="card-title"><div><h2>集中领用提醒窗口</h2><p>所选时段最近 5 条超阈值记录，可下钻至领用流水</p></div><button class="text-btn" id="allBursts">查看全部 →</button></div>
+      <div id="burstTable"></div>
+    </article>
+  </section>
+  <section id="metrics" hidden>
+    <article class="card">
+      <div class="card-title"><h2>耗材指标</h2><select id="metric" aria-label="选择耗材指标"></select></div>
+      <p id="metricNote" class="metric-note"></p><div id="metricRows"></div>
+    </article>
+  </section>
+  <section id="events" hidden>
+    <article class="card">
+      <div class="card-title"><div><h2>耗材收发流水</h2><p id="eventScope">按记账时间、流水号升序排列</p></div></div>
+      <form class="search" id="eventForm">
+        <input id="txnSearch" placeholder="输入完整流水号" aria-label="流水号">
+        <select id="skuSearch" aria-label="物料"><option value="">全部物料</option></select>
+        <select id="kindSearch" aria-label="流水类型"><option value="">全部类型</option></select>
+        <button>查询明细</button><button type="button" id="resetEvents" class="text-btn">清除条件</button>
+      </form>
+      <div id="eventRows"></div>
+      <div class="pager"><button id="prev" disabled>上一页</button><span id="pageNo"></span><button id="next" disabled>下一页</button></div>
+    </article>
+  </section>
+  <footer><span>LuckyCode · 耗材库存分析</span><span>业务时区 UTC+8</span></footer>
+</div>
+</main>
+</body>
+</html>
