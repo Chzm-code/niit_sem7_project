@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,SampleGuard,0,52,0,6,0,14,0,6,0,3
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,JobConfig,178,0,22,0,35,0,15,0,4,0
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,IdleWindow,0,233,2,16,0,42,2,12,0,5
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,DeviceJob,346,0,26,0,73,0,28,0,15,0
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,Catalog,83,23,8,0,15,5,5,1,1,1
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,Mysql,112,0,4,0,31,0,6,0,4,0
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,OrderedSamples,8,96,2,6,3,19,2,8,0,6
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,Sample,5,96,2,4,1,15,2,8,0,7
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,SampleDecoder,13,381,11,31,3,68,12,16,1,6
+LuckyCode 邱逸飞 · 设备监测分析,com.niit.dev,FaultWindow,13,180,1,1,3,31,2,4,1,4

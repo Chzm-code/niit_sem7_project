@@ -1,0 +1,15 @@
+受测源码：51c6f6964a37bb2d4ea231c077aa373e54da7b59（四域合并代码）
+执行时间：2027-01-01 23:10 +08:00
+环境：Windows，JDK 11.0.2，Maven 3.9.9，Flink 1.17.2，JaCoCo 0.8.12
+命令：mvn -B --no-transfer-progress -o clean verify -f Flink_Data_Analysis/pom.xml
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.288 s -- in com.niit.ord.OrderLogicTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.643 s -- in com.niit.dev.DeviceLogicTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.24 s -- in com.niit.cln.CleaningLogicTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.11 s -- in com.niit.inv.InventoryLogicTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  54.686 s
+[INFO] Finished at: 2027-01-01T23:10:49+08:00
