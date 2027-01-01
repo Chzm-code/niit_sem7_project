@@ -1,0 +1,55 @@
+MySQL 8.0.33 local verification, dev_sample rows=80630
+Range: 2026-11-16 00:00:00 <= t < 2026-11-23 00:00:00
+DEV-01/DEV-02 are Flink realtime tables; their logic is covered by DeviceLogicTest and hand-check values in README-dev.md.
+
+============ site_id=S01 ============
+DEV-03: site_id, run_pct
+  ('S01', Decimal('67.65'))
+DEV-04: site_id, fault_code, fault_n
+  ('S01', 'MOTOR', 29)
+  ('S01', 'DRAIN', 25)
+DEV-05: site_id, business_day, lost_hours
+  ('S01', datetime.date(2026, 11, 16), Decimal('0.5333'))
+  ('S01', datetime.date(2026, 11, 17), Decimal('0.5333'))
+  ('S01', datetime.date(2026, 11, 18), Decimal('0.5333'))
+  ('S01', datetime.date(2026, 11, 19), Decimal('0.5333'))
+  ('S01', datetime.date(2026, 11, 20), Decimal('0.4000'))
+  ('S01', datetime.date(2026, 11, 21), Decimal('0.5333'))
+  ('S01', datetime.date(2026, 11, 22), Decimal('0.5333'))
+DEV-06: site_id, repaired_n, repair_min, unrepaired_n
+  ('S01', 54, Decimal('1.5000'), Decimal('0'))
+DEV-07: site_id, repair_obs_n, recur_n, recur_pct, missing_obs_n
+  ('S01', Decimal('46'), Decimal('27'), Decimal('58.70'), Decimal('8'))
+DEV-08: site_id, model, run_kwh, run_hours, kwh_per_hour
+  ('S01', 'A', Decimal('67.0028'), Decimal('112.8500'), Decimal('0.5937'))
+  ('S01', 'B', Decimal('81.5361'), Decimal('114.4417'), Decimal('0.7125'))
+DEV-09: site_id, idle_wh, total_wh, idle_wh_pct
+  ('S01', Decimal('884.52'), Decimal('149489.86'), Decimal('0.59'))
+DEV-10: site_id, actual_n, machine_n, expected_n, coverage_pct
+  ('S01', 40318, 4, Decimal('40320.0000'), Decimal('100.00'))
+
+============ site_id=S02 ============
+DEV-03: site_id, run_pct
+  ('S02', Decimal('49.98'))
+DEV-04: site_id, fault_code, fault_n
+  ('S02', 'DRAIN', 28)
+  ('S02', 'MOTOR', 28)
+DEV-05: site_id, business_day, lost_hours
+  ('S02', datetime.date(2026, 11, 16), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 17), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 18), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 19), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 20), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 21), Decimal('0.5333'))
+  ('S02', datetime.date(2026, 11, 22), Decimal('0.5333'))
+DEV-06: site_id, repaired_n, repair_min, unrepaired_n
+  ('S02', 56, Decimal('1.5000'), Decimal('0'))
+DEV-07: site_id, repair_obs_n, recur_n, recur_pct, missing_obs_n
+  ('S02', Decimal('48'), Decimal('39'), Decimal('81.25'), Decimal('8'))
+DEV-08: site_id, model, run_kwh, run_hours, kwh_per_hour
+  ('S02', 'A', Decimal('50.0229'), Decimal('84.1417'), Decimal('0.5945'))
+  ('S02', 'B', Decimal('59.7109'), Decimal('83.7417'), Decimal('0.7130'))
+DEV-09: site_id, idle_wh, total_wh, idle_wh_pct
+  ('S02', Decimal('1380.74'), Decimal('111183.68'), Decimal('1.24'))
+DEV-10: site_id, actual_n, machine_n, expected_n, coverage_pct
+  ('S02', 40312, 4, Decimal('40320.0000'), Decimal('99.98'))

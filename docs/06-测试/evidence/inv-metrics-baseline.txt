@@ -1,0 +1,26 @@
+﻿=== S01 ===
+  inv01_balance_final: {'BAG': 14, 'DET': 12, 'PAD': 67}
+  inv02_burst_count: 21
+  inv02_bursts_sample: [('2026-11-16 08:15:00', 'DET', 6), ('2026-11-16 08:20:00', 'BAG', 9), ('2026-11-16 08:25:00', 'PAD', 11), ('2026-11-17 08:15:00', 'DET', 6)]
+  inv03_daily_use_rows: 21
+  inv03_total_use_by_sku: {'BAG': 149, 'DET': 73, 'PAD': 180}
+  inv04_gap_days: {'BAG': (7, 0.8572), 'DET': (9, 0.6667), 'PAD': (7, 0.8572)}
+  inv05_loss_rate: {'BAG': (149, 7, 4.49), 'DET': (73, 7, 8.75), 'PAD': (180, 7, 3.74)}
+  inv06_adjust_abs: {'BAG': (7, 9), 'DET': (7, 8), 'PAD': (7, 10)}
+  inv07_stockout_min: {'BAG': (1, 45.3667, 0), 'DET': (2, 90.2333, 0), 'PAD': (1, 44.4, 0)}
+  inv08_cover_days: {'BAG': (14, 21.2857, 0.6577), 'DET': (12, 10.4286, 1.1507), 'PAD': (67, 25.7143, 2.6056)}
+  inv09_cost: {'BAG': (149, 223.5), 'DET': (73, 146.0), 'PAD': (180, 144.0)}
+  inv10_small_receipts: {'BAG': (8, 1), 'DET': (10, 3), 'PAD': (8, 1)}
+=== S02 ===
+  inv01_balance_final: {'BAG': 25, 'DET': 13, 'PAD': 69}
+  inv02_burst_count: 21
+  inv02_bursts_sample: [('2026-11-16 08:30:00', 'DET', 6), ('2026-11-16 08:35:00', 'BAG', 9), ('2026-11-16 08:40:00', 'PAD', 11), ('2026-11-17 08:30:00', 'DET', 6)]
+  inv03_daily_use_rows: 21
+  inv03_total_use_by_sku: {'BAG': 131, 'DET': 76, 'PAD': 173}
+  inv04_gap_days: {'BAG': (7, 0.8572), 'DET': (9, 0.6667), 'PAD': (7, 0.8571)}
+  inv05_loss_rate: {'BAG': (131, 7, 5.07), 'DET': (76, 7, 8.43), 'PAD': (173, 7, 3.89)}
+  inv06_adjust_abs: {'BAG': (7, 8), 'DET': (7, 7), 'PAD': (7, 9)}
+  inv07_stockout_min: {'BAG': (1, 45.1, 0), 'DET': (3, 134.8833, 0), 'PAD': (1, 45.8833, 0)}
+  inv08_cover_days: {'BAG': (25, 18.7143, 1.3359), 'DET': (13, 10.8571, 1.1974), 'PAD': (69, 24.7143, 2.7919)}
+  inv09_cost: {'BAG': (131, 196.5), 'DET': (76, 152.0), 'PAD': (173, 138.4)}
+  inv10_small_receipts: {'BAG': (8, 1), 'DET': (10, 3), 'PAD': (8, 1)}

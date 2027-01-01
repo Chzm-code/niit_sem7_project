@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,EventDecoder,12,413,9,43,3,69,10,26,1,7
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,Event,5,108,2,4,1,15,2,8,0,7
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,Catalog,41,8,4,0,7,2,3,1,1,1
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,EventGuard,0,52,0,6,0,14,0,6,0,3
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,OrderedEvents,20,126,2,8,6,32,4,9,2,5
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,TicketLifecycle,0,177,9,41,0,26,9,17,0,1
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,SiteCount,0,100,0,12,0,11,0,9,0,3
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,CleaningJob,337,0,22,0,73,0,26,0,15,0
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,JobConfig,179,0,22,0,35,0,15,0,4,0
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,LateWindow,13,140,1,5,3,27,2,6,1,4
+LuckyCode 李宇希 · 保洁工单分析,com.niit.cln,Mysql,112,0,4,0,31,0,6,0,4,0

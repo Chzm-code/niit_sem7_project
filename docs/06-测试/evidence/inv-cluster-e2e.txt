@@ -1,0 +1,42 @@
+=== Rocky Linux (niit-master / 192.168.211.128) INV End-to-End Cluster Verification ===
+Date: 2026-12-31 15:02 +08:00
+Runtime: OpenJDK 11.0.32.1, Flink 1.17.2 (commit c0027e5), Kafka 3.6.2, MySQL 8.0.39, Python 3.12.13 + kafka-python 3.0.4
+Flink Job: LuckyCode-INV (com.niit.inv.InventoryJob, target/laundry-inv-1.0.0.jar)
+JobID: c34db97f4b021a01cadb656284c002fc (RUNNING, 8/8 tasks; co-running with LuckyCode-CLN)
+Checkpoint dir: /home/niit/flink-checkpoints/inventory/c34db97f4b021a01cadb656284c002fc
+Checkpoints: total=1, completed=1, failed=0, restored=0
+Kafka Topic: laundry_stock_txns (2 partitions, replication-factor=1)
+
+[1. First Replay: data/inv/inv_txn.csv --speed 0]
+ACK business_events=342 last_csv_line=343 partitions=[0, 1]
+MySQL table row counts: inv_txn=342, inv_balance=6, inv_burst=42, inv_reject=0
+
+[2. Live Web API & MySQL Reconciliation: INV-01..INV-10 (2026-11-16 00:00:00 .. 2026-11-23 00:00:00)]
+--- S01 ---
+INV-01: BAG=14, DET=12, PAD=67 (as_of=2026-11-22T18:35:18.000+08:00)
+INV-02: 21 burst windows (first: 2026-11-16 08:15 DET used_qty=6 > burst_limit=5)
+INV-03: 21 daily USE rows (BAG=149, DET=73, PAD=180)
+INV-04: BAG=0.8572d (n=7), DET=0.6667d (n=9), PAD=0.8572d (n=7)
+INV-05: BAG=4.49%, DET=8.75%, PAD=3.74%
+INV-06: BAG=9 (n=7), DET=8 (n=7), PAD=10 (n=7)
+INV-07: BAG=45.3667m (n=1), DET=90.2333m (n=2), PAD=44.4000m (n=1), all unrecovered=0
+INV-08: BAG=0.6577d, DET=1.1507d, PAD=2.6056d (<7d cutoff returns NULL verified)
+INV-09: BAG=223.50, DET=146.00, PAD=144.00 CNY
+INV-10: BAG=1/8, DET=3/10, PAD=1/8 small receipts
+
+--- S02 ---
+INV-01: BAG=25, DET=13, PAD=69 (as_of=2026-11-22T18:50:53.000+08:00)
+INV-02: 21 burst windows (first: 2026-11-16 08:30 DET used_qty=6 > burst_limit=5)
+INV-03: 21 daily USE rows (BAG=131, DET=76, PAD=173)
+INV-04: BAG=0.8572d (n=7), DET=0.6667d (n=9), PAD=0.8571d (n=7)
+INV-05: BAG=5.07%, DET=8.43%, PAD=3.89%
+INV-06: BAG=8 (n=7), DET=7 (n=7), PAD=9 (n=7)
+INV-07: BAG=45.1000m (n=1), DET=134.8833m (n=3), PAD=45.8833m (n=1), all unrecovered=0
+INV-08: BAG=1.3359d, DET=1.1974d, PAD=2.7919d
+INV-09: BAG=196.50, DET=152.00, PAD=138.40 CNY
+INV-10: BAG=1/8, DET=3/10, PAD=1/8 small receipts
+
+[3. Idempotency Test (INT-02): Full Second Replay of inv_txn.csv]
+ACK business_events=342 last_csv_line=343 partitions=[0, 1] (offsets 603..951)
+After replay counts: inv_txn=342, inv_balance=6, inv_burst=42, inv_reject=0
+Result: PASS (100% match with verify_inventory_metrics.py baseline; inventory.html HTTP 200)
