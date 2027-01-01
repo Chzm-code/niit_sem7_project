@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fb"><title>保洁工单 · LuckyCode 洗衣运营台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/echarts.min.js"></script><script type="module" src="cleaning.js"></script>
+</head>
+<body class="cleaning-dashboard">
+<aside class="rail">
+  <a class="brand" href="./"><i class="washer" aria-hidden="true"></i><span>LuckyCode<small>洗衣运营台</small></span></a>
+  <div class="rail-label">工作空间</div>
+  <nav aria-label="主导航">
+    <a href="./"><i data-icon="grid"></i>订单总览</a>
+    <a href="devices.html"><i data-icon="device"></i>设备监测</a>
+    <a data-page="overview" href="#overview"><i data-icon="clean"></i>保洁工单</a>
+    <a data-page="metrics" href="#metrics"><i data-icon="chart"></i>保洁指标</a>
+    <a data-page="events" href="#events"><i data-icon="list"></i>工单明细</a>
+    <a href="inventory.html"><i data-icon="stock"></i>耗材库存</a>
+  </nav>
+  <div class="rail-foot"><span class="campus"><i data-icon="building"></i></span><span>校园自助洗衣房<small>运营管理工作区</small></span></div>
+</aside>
+<main>
+<header><div class="crumb"><i data-icon="panel"></i><span>运营工作台</span><b>/</b><strong id="crumb">保洁工单</strong></div><div class="connection" id="connection" role="status"><i></i><span>连接中</span></div></header>
+<div class="content">
+  <div class="heading"><div><h1 id="title">保洁工单</h1><p id="subtitle">查看待领保洁任务、超时完工提醒与区域作业分析。</p></div><button id="refresh" class="refresh"><i data-icon="refresh"></i>刷新数据</button></div>
+  <section class="filters" aria-label="查询范围">
+    <label><i data-icon="pin"></i><span>站点</span><select id="site" aria-label="选择站点" disabled><option>载入中</option></select></label>
+    <span class="divider"></span>
+    <label><i data-icon="calendar"></i><span>统计日期</span><input aria-label="开始日期" id="from" type="date"></label><span class="to">至</span><input aria-label="结束日期" id="to" type="date">
+    <button id="apply">应用筛选</button>
+  </section>
+  <p id="notice" class="notice" hidden role="status"></p>
+  <section id="overview">
+    <div class="kpis">
+      <article class="kpi primary"><div><i data-icon="clean"></i><span>未接单工单</span></div><p><strong id="pendingCount">—</strong> 张</p><small id="pendingTime">等待站点快照（含待返工）</small></article>
+      <article class="kpi"><div><i class="peach" data-icon="clock"></i><span>超时完工单</span></div><p><strong id="lateCount">—</strong> 单</p><small id="lateTime">所选时段 · 5 分钟窗去重累计</small></article>
+      <article class="kpi"><div><i class="mint" data-icon="chart"></i><span>首次合格率</span></div><p><strong id="passRate">—</strong> %</p><small id="passDetail">所选时段 · 首次验收合格 / 总验收</small></article>
+      <article class="kpi"><div><i class="lavender" data-icon="receipt"></i><span>返工耗时</span></div><p><strong id="reworkMin">—</strong> 分钟</p><small id="reworkDetail">所选时段 · 第 2 轮及以后返工</small></article>
+    </div>
+    <div class="charts">
+      <article class="card"><div class="card-title"><div><h2>高频区域建单</h2><p>仅统计建单数，返工不重复计入</p></div></div><div class="plot" id="zoneChart" role="img" aria-label="各区域建单量柱状图"></div></article>
+      <article class="card"><div class="card-title"><div><h2>清理项目平均耗时</h2><p>每轮领取至完工平均分钟数</p></div></div><div class="plot" id="workChart" role="img" aria-label="各清理项目平均作业时长柱状图"></div></article>
+    </div>
+    <article class="card">
+      <div class="card-title"><div><h2>完工超时提醒窗口</h2><p>所选时段最近 5 个超时窗口，可下钻至完工事件</p></div><button class="text-btn" id="allLate">查看全部 →</button></div>
+      <div id="lateTable"></div>
+    </article>
+  </section>
+  <section id="metrics" hidden>
+    <article class="card">
+      <div class="card-title"><h2>保洁指标</h2><select id="metric" aria-label="选择保洁指标"></select></div>
+      <p id="metricNote" class="metric-note"></p><div id="metricRows"></div>
+    </article>
+  </section>
+  <section id="events" hidden>
+    <article class="card">
+      <div class="card-title"><div><h2>保洁工单明细</h2><p id="eventScope">按业务时间、事件编号升序排列</p></div></div>
+      <form class="search" id="eventForm">
+        <input id="ticketSearch" placeholder="输入完整工单号" aria-label="工单号">
+        <select id="zoneSearch" aria-label="作业区域"><option value="">全部区域</option></select>
+        <select id="actionSearch" aria-label="工单动作"><option value="">全部动作</option></select>
+        <select id="prioritySearch" aria-label="优先级"><option value="">全部优先级</option></select>
+        <button>查询明细</button><button type="button" id="resetEvents" class="text-btn">清除条件</button>
+      </form>
+      <div id="eventRows"></div>
+      <div class="pager"><button id="prev" disabled>上一页</button><span id="pageNo"></span><button id="next" disabled>下一页</button></div>
+    </article>
+  </section>
+  <footer><span>LuckyCode · 保洁工单分析</span><span>业务时区 UTC+8</span></footer>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fb"><title>订单总览 · LuckyCode 洗衣运营台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/echarts.min.js"></script><script type="module" src="orders.js"></script>
+</head>
+<body>
+<aside class="rail">
+  <a class="brand" href="#overview"><i class="washer" aria-hidden="true"></i><span>LuckyCode<small>洗衣运营台</small></span></a>
+  <div class="rail-label">工作空间</div>
+  <nav aria-label="主导航">
+    <a data-page="overview" href="#overview"><i data-icon="grid"></i>订单总览</a>
+    <a data-page="metrics" href="#metrics"><i data-icon="chart"></i>订单指标</a>
+    <a data-page="events" href="#events"><i data-icon="list"></i>订单明细</a>
+    <a href="devices.html"><i data-icon="device"></i>设备监测</a>
+    <a href="cleaning.html"><i data-icon="clean"></i>保洁工单</a>
+    <a href="inventory.html"><i data-icon="stock"></i>耗材库存</a>
+  </nav>
+  <div class="rail-foot"><span class="campus"><i data-icon="building"></i></span><span>校园自助洗衣房<small>运营管理工作区</small></span></div>
+</aside>
+<main>
+<header><div class="crumb"><i data-icon="panel"></i><span>运营工作台</span><b>/</b><strong id="crumb">订单总览</strong></div><div class="connection" id="connection" role="status"><i></i><span>连接中</span></div></header>
+<div class="content">
+  <div class="heading"><div><h1 id="title">订单总览</h1><p id="subtitle">查看站点排队、到单趋势与洗涤程序分布。</p></div><button id="refresh" class="refresh"><i data-icon="refresh"></i>刷新数据</button></div>
+  <section class="filters" aria-label="查询范围">
+    <label><i data-icon="pin"></i><span>站点</span><select id="site" aria-label="选择站点"><option>载入中</option></select></label>
+    <span class="divider"></span>
+    <label><i data-icon="calendar"></i><span>统计日期</span><input aria-label="开始日期" id="from" type="date"></label><span class="to">至</span><input aria-label="结束日期" id="to" type="date">
+    <button id="apply">应用筛选</button>
+  </section>
+  <p id="notice" class="notice" hidden role="status"></p>
+  <section id="overview">
+    <div class="kpis">
+      <article class="kpi primary"><div><i data-icon="people"></i><span>当前排队</span></div><p><strong id="queue">—</strong> 单</p><small id="queueTime">等待站点快照</small></article>
+      <article class="kpi"><div><i class="lavender" data-icon="clock"></i><span>平均等待</span></div><p><strong id="wait">—</strong> 分钟</p><small id="waitTime">最近有样本的 5 分钟窗口</small></article>
+      <article class="kpi"><div><i class="mint" data-icon="receipt"></i><span>入队订单</span></div><p><strong id="orders">—</strong> 单</p><small>所选时段 · 按入队时间</small></article>
+      <article class="kpi"><div><i class="peach" data-icon="wallet"></i><span>实收金额</span></div><p><strong id="revenue">—</strong> 元</p><small>所选时段 · 按完成时间</small></article>
+    </div>
+    <div class="charts">
+      <article class="card trend"><div class="card-title"><div><h2>到单趋势</h2><p>每半小时的入队订单数</p></div><span class="legend"><i></i>入队量</span></div><div class="plot" id="trendPlot" role="img" aria-label="半小时到单量折线图"></div></article>
+      <article class="card"><div class="card-title"><div><h2>洗涤程序分布</h2><p>按所选时段内完成订单统计</p></div></div><div id="donutPlot" class="donut" role="img" aria-label="洗涤程序占比环形图"></div><div id="programLegend" class="programs"></div></article>
+    </div>
+    <article class="card"><div class="card-title"><div><h2>等待时间窗口</h2><p>所选时段内最近 5 个有开洗样本的窗口</p></div><button class="text-btn" id="allWindows">查看全部 →</button></div><div id="windows"></div></article>
+  </section>
+  <section id="metrics" hidden>
+    <article class="card"><div class="card-title"><div><h2>订单指标</h2><p>选择指标查看计算口径、结果和订单明细。</p></div><select id="metric" aria-label="选择指标"></select></div><p id="metricNote" class="metric-note"></p><div id="metricRows"></div></article>
+  </section>
+  <section id="events" hidden>
+    <article class="card"><div class="card-title"><div><h2>订单事件</h2><p id="eventScope">按业务时间、事件编号升序排列</p></div></div>
+    <form class="search" id="eventForm"><input id="orderSearch" placeholder="输入完整订单号" aria-label="订单号"><select id="actionSearch" aria-label="订单动作"><option value="">全部动作</option></select><button>查询明细</button><button type="button" id="resetEvents" class="text-btn">清除条件</button></form>
+    <div id="eventRows"></div><div class="pager"><button id="prev">上一页</button><span id="pageNo"></span><button id="next">下一页</button></div></article>
+  </section>
+  <footer><span>LuckyCode · 洗衣订单分析</span><span>业务时区 UTC+8</span></footer>
+</div></main></body></html>
